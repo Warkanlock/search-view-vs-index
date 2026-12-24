@@ -1,0 +1,195 @@
+{
+ "rows": 9600000,
+ "postgres_table_bytes": 3162333184,
+ "postgres_index_bytes": 1653178368,
+ "one_client": {
+  "all records": {
+   "record number": {
+    "median_ms": 2.7,
+    "p95_ms": 11.7,
+    "max_ms": 13.5,
+    "samples": 20
+   },
+   "company name": {
+    "median_ms": 7.3,
+    "p95_ms": 12.6,
+    "max_ms": 14.3,
+    "samples": 20
+   },
+   "unfinished name": {
+    "median_ms": 12.0,
+    "p95_ms": 24.4,
+    "max_ms": 25.1,
+    "samples": 20
+   },
+   "common word": {
+    "median_ms": 440.5,
+    "p95_ms": 1240.9,
+    "max_ms": 1298.4,
+    "samples": 20
+   },
+   "two words": {
+    "median_ms": 18.8,
+    "p95_ms": 24.7,
+    "max_ms": 30.4,
+    "samples": 20
+   },
+   "no match": {
+    "median_ms": 2.3,
+    "p95_ms": 3.0,
+    "max_ms": 6.0,
+    "samples": 20
+   }
+  },
+  "largest tenant": {
+   "record number": {
+    "median_ms": 3.3,
+    "p95_ms": 6.3,
+    "max_ms": 6.9,
+    "samples": 20
+   },
+   "company name": {
+    "median_ms": 11.6,
+    "p95_ms": 20.9,
+    "max_ms": 21.4,
+    "samples": 20
+   },
+   "unfinished name": {
+    "median_ms": 25.0,
+    "p95_ms": 47.8,
+    "max_ms": 49.8,
+    "samples": 20
+   },
+   "common word": {
+    "median_ms": 163.8,
+    "p95_ms": 371.1,
+    "max_ms": 380.6,
+    "samples": 20
+   },
+   "two words": {
+    "median_ms": 34.8,
+    "p95_ms": 86.2,
+    "max_ms": 89.4,
+    "samples": 20
+   },
+   "no match": {
+    "median_ms": 4.7,
+    "p95_ms": 9.5,
+    "max_ms": 9.5,
+    "samples": 20
+   }
+  },
+  "1% tenant": {
+   "record number": {
+    "median_ms": 5.2,
+    "p95_ms": 8.8,
+    "max_ms": 9.8,
+    "samples": 20
+   },
+   "company name": {
+    "median_ms": 5.2,
+    "p95_ms": 12.7,
+    "max_ms": 15.3,
+    "samples": 20
+   },
+   "unfinished name": {
+    "median_ms": 10.6,
+    "p95_ms": 24.6,
+    "max_ms": 32.0,
+    "samples": 20
+   },
+   "common word": {
+    "median_ms": 101.5,
+    "p95_ms": 210.7,
+    "max_ms": 216.9,
+    "samples": 20
+   },
+   "two words": {
+    "median_ms": 22.0,
+    "p95_ms": 62.8,
+    "max_ms": 63.9,
+    "samples": 20
+   },
+   "no match": {
+    "median_ms": 2.8,
+    "p95_ms": 2.9,
+    "max_ms": 3.1,
+    "samples": 20
+   }
+  }
+ },
+ "many_clients": {
+  "median_ms": 55.6,
+  "p95_ms": 1400.3,
+  "max_ms": 4956.9,
+  "samples": 931,
+  "clients": 8,
+  "searches_per_second": 30.2
+ },
+ "matches": {
+  "largest tenant": {
+   "record number": [
+    1,
+    1,
+    1
+   ],
+   "company name": [
+    18,
+    40,
+    9
+   ],
+   "unfinished name": [
+    26,
+    47,
+    9
+   ],
+   "common word": [
+    42043,
+    109244,
+    125103
+   ],
+   "two words": [
+    415,
+    71,
+    179
+   ],
+   "no match": [
+    0,
+    0,
+    0
+   ]
+  },
+  "1% tenant": {
+   "record number": [
+    1,
+    1,
+    1
+   ],
+   "company name": [
+    4,
+    45,
+    2
+   ],
+   "unfinished name": [
+    4,
+    45,
+    2
+   ],
+   "common word": [
+    1911,
+    5163,
+    9848
+   ],
+   "two words": [
+    5,
+    3,
+    7
+   ],
+   "no match": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

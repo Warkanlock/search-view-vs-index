@@ -1,0 +1,48 @@
+# Both engines get the same limits: 4 CPUs and 6 GB of memory.
+# Only one of them is under load at any moment of the benchmark.
+services:
+  postgres:
+    image: postgres:17.12
+    environment:
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: bench
+    command:
+      - postgres
+      - -c
+      - shared_buffers=2GB
+      - -c
+      - effective_cache_size=4500MB
+      - -c
+      - work_mem=64MB
+      - -c
+      - maintenance_work_mem=512MB
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - max_parallel_workers_per_gather=4
+      - -c
+      - max_wal_size=8GB
+      # With 20 arms in the plan, JIT compilation costs more than it saves.
+      - -c
+      - jit=off
+    shm_size: 1g
+    cpus: 4
+    mem_limit: 6g
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: [pg:/var/lib/postgresql/data]
+
+  opensearch:
+    image: opensearchproject/opensearch:3.10.1
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms2g -Xmx2g"
+    cpus: 4
+    mem_limit: 6g
+    ports: ["127.0.0.1:59200:9200"]
+    volumes: [os:/usr/share/opensearch/data]
+
+volumes:
+  pg:
+  os:
